@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Flight Simulator 2025 - WebGL Edition</title>
+    <link rel="stylesheet" href="flight-sim.css">
+    <!-- Three.js from CDN -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <!-- Simplex Noise for Terrain -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/simplex-noise/2.4.0/simplex-noise.min.js"></script>
+</head>
+<body>
+
+    <div id="loading">Loading Assets & Generating Terrain...</div>
+
+    <div id="canvas-container"></div>
+
+    <div id="ui-layer">
+        <div id="crosshair"></div>
+        
+        <div id="score-panel">SCORE: <span id="score-val">0</span></div>
+
+        <div id="controls-help" class="hud-panel">
+            <h3 style="margin: 0 0 10px 0; border-bottom: 1px solid white;">FLIGHT CONTROLS</h3>
+            <div><span style="color:#aaa">W / S</span> Pitch Down/Up</div>
+            <div><span style="color:#aaa">A / D</span> Roll Left/Right</div>
+            <div><span style="color:#aaa">Q / E</span> Yaw Left/Right</div>
+            <div><span style="color:#aaa">SHIFT</span> Increase Throttle</div>
+            <div><span style="color:#aaa">L-CTRL</span> Decrease Throttle</div>
+            <div><span style="color:#aaa">SPACE</span> Fire Machine Gun</div>
+            <div><span style="color:#aaa">B</span> Drop Bomb</div>
+            <div><span style="color:#aaa">V</span> Change Camera</div>
+            <div><span style="color:#aaa">C</span> Landing Gear</div>
+        </div>
+
+        <div id="instruments" class="hud-panel">
+            <div id="speed-val">SPEED: 0 kts</div>
+            <div class="bar-container"><div id="speed-bar" class="bar-fill"></div></div>
+            
+            <div id="alt-val">ALT: 0 ft</div>
+            <div class="bar-container"><div id="alt-bar" class="bar-fill"></div></div>
+            
+            <div id="thr-val">THRUST: 0%</div>
+            <div class="bar-container"><div id="thr-bar" class="bar-fill" style="background: #ff9900;"></div></div>
+            
+            <div id="gear-status" style="margin-top:10px; color: #0ff;">GEAR: DOWN</div>
+            <div id="stall-warning" style="display:none; color:red; font-weight:900; margin-top:5px;">!! STALL !!</div>
+            <div id="crash-msg" style="display:none; color:red; font-weight:900; margin-top:5px; font-size: 20px;">CRASHED - RELOAD</div>
+        </div>
+    </div>
+
+    <script src="flight-sim.js"></script>
+</body>
+</html>
